@@ -13,6 +13,7 @@
 <div id="banner" class="banner" hidden></div>
 
 <section id="login" class="login">
+  <img src="icon.svg" alt="" width="56" height="56">
   <h1>prostok</h1>
   <p class="muted">Stok gudang &amp; workshop</p>
   <form id="loginForm">
@@ -31,15 +32,24 @@
 
 <div id="app" hidden>
   <header>
-    <strong>prostok</strong>
-    <span id="who" class="muted"></span>
+    <img src="icon.svg" alt="" width="32" height="32">
+    <div class="brand"><strong>prostok</strong><span id="who"></span></div>
     <span class="spacer"></span>
     <button id="pinBtn" class="ghost" type="button">Ganti PIN</button>
     <button id="logoutBtn" class="ghost" type="button">Keluar</button>
   </header>
 
   <main>
-    <section id="tab-order" class="tab">
+    <section id="tab-beranda" class="tab">
+      <div id="angka" class="angka" aria-live="polite"></div>
+      <h2>Bisa dirakit sekarang</h2>
+      <div id="rakit" class="list"></div>
+      <p class="muted kecil">Dihitung per paket. Kabel Power 3m gudang dipakai bersama kedua workshop.</p>
+      <h2>Perlu diisi ulang</h2>
+      <div id="restok" class="list"></div>
+    </section>
+
+    <section id="tab-order" class="tab" hidden>
       <form id="orderForm">
         <fieldset>
           <legend>Dikerjakan di workshop</legend>
@@ -49,17 +59,22 @@
           </div>
         </fieldset>
         <label>Customer <input id="customer" autocomplete="off" placeholder="Nama customer"></label>
-        <div class="row">
-          <label>Paket
-            <select id="paket" required>
-              <option value="">Pilih</option>
-              <option value="32">32 inch</option>
-              <option value="25">25 inch</option>
-              <option value="27-144">27 inch 144Hz</option>
-              <option value="27-200">27 inch 200Hz</option>
-            </select>
-          </label>
-          <label>Qty <input id="qty" type="number" min="1" value="1" required></label>
+        <fieldset>
+          <legend>Paket</legend>
+          <div class="tiles">
+            <label><input type="radio" name="paket" value="32" required><b>32<i>″</i></b><span>TV</span></label>
+            <label><input type="radio" name="paket" value="25"><b>25<i>″</i></b><span>Monitor 120Hz</span></label>
+            <label><input type="radio" name="paket" value="27-144"><b>27<i>″</i></b><span>Monitor 144Hz</span></label>
+            <label><input type="radio" name="paket" value="27-200"><b>27<i>″</i></b><span>Monitor 200Hz</span></label>
+          </div>
+        </fieldset>
+        <div class="qtyrow">
+          <label for="qty">Jumlah unit</label>
+          <div class="stepper">
+            <button type="button" data-step="-1" aria-label="Kurangi jumlah">−</button>
+            <input id="qty" type="number" inputmode="numeric" min="1" value="1" required>
+            <button type="button" data-step="1" aria-label="Tambah jumlah">+</button>
+          </div>
         </div>
         <label>Merek layar
           <select id="merek" required>
@@ -73,7 +88,7 @@
         <button id="addAddon" class="ghost" type="button">+ Add-on</button>
         <div id="preview" class="preview" aria-live="polite"></div>
         <p id="orderError" class="error" role="alert"></p>
-        <button class="primary big" type="submit">Proses order</button>
+        <div class="submitbar"><button class="primary big" type="submit">Proses order</button></div>
       </form>
       <div id="orderResult" aria-live="polite"></div>
       <h2>Order terakhir</h2>
@@ -124,10 +139,11 @@
   </main>
 
   <nav>
-    <button type="button" data-tab="order" class="on">Order</button>
-    <button type="button" data-tab="stok">Stok</button>
-    <button type="button" data-tab="mutasi">Mutasi</button>
-    <button type="button" data-tab="kurang">Kurang</button>
+    <button type="button" data-tab="beranda" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg>Beranda</button>
+    <button type="button" data-tab="order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM9 5H6v15h12V5h-3M9 12h6M9 16h4"/></svg>Order</button>
+    <button type="button" data-tab="stok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg>Stok</button>
+    <button type="button" data-tab="mutasi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg>Mutasi</button>
+    <button type="button" data-tab="kurang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg>Kurang</button>
   </nav>
 </div>
 

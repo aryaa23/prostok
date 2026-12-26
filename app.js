@@ -149,7 +149,7 @@ $("#addAddon").addEventListener("click", () => {
 });
 function bacaOrder() {
   const ws = document.querySelector("input[name=workshop]:checked");
-  const paket = $("#paket").value, merek = $("#merek").value;
+  const paket = document.querySelector("input[name=paket]:checked")?.value || "", merek = $("#merek").value;
   return {
     customer: $("#customer").value.trim(),
     tanggal: new Date().toISOString().slice(0,10),
@@ -172,6 +172,10 @@ function preview() {
   el.innerHTML = "<strong>Stok yang berkurang:</strong><ul>" +
     need.map(n => `<li>${esc(n.item)} ×${n.qty} — ${esc(LOK[n.lokasi])}</li>`).join("") + "</ul>";
 }
+document.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => {
+  b.dataset.step > 0 ? $("#qty").stepUp() : $("#qty").stepDown();
+  preview();
+}));
 $("#orderForm").addEventListener("change", preview);
 $("#orderForm").addEventListener("input", preview);
 
@@ -242,8 +246,34 @@ function isiSelect(sel, items, jaga) {
     items.map(i => `<option>${esc(i)}</option>`).join("");
   if (cur) sel.value = cur;
 }
+/* kapasitas rakit = komponen paling sedikit, pakai aturan paket yang sama dengan order */
+function bisaRakit(stok, ws, paket) {
+  const ada = n => (stok.find(s => s.item === n.item && s.lokasi === n.lokasi)?.stok || 0) / n.qty;
+  const resep = (paket === "32" ? ["TCL","Samsung"] : ["MSI"]).map(merek_layar =>
+    kebutuhan({workshop:ws, paket, merek_layar, qty:1}));
+  const layar = resep.reduce((a, r) => a + Math.max(0, ada(r[0])), 0); // r[0] = layar
+  return Math.max(0, Math.floor(Math.min(layar, ...resep[0].slice(1).map(ada))));
+}
+async function muatBeranda() {
+  const [s, o, m] = await Promise.all([
+    rpc("get_stock", {p_token:token()}), rpc("list_orders", {p_token:token()}), rpc("get_master", {p_token:token()})]);
+  if (!s.ok || !o.ok || !m.ok) throw new Error(s.error || o.error || m.error);
+  const barang = (m.items || []).filter(i => i.status === "HABIS" || i.status === "MENIPIS");
+  const jml = st => barang.filter(i => i.status === st).length;
+  $("#angka").innerHTML = [["Order pending", o.orders.filter(x => x.status === "pending").length],
+    ["Barang habis", jml("HABIS")], ["Barang menipis", jml("MENIPIS")]]
+    .map(([t, n]) => `<div class="${n ? "ada" : ""}"><b>${n}</b>${t}</div>`).join("");
+  $("#rakit").innerHTML = '<div class="item kepala"><span class="grow">Paket</span><span class="andri">Andri</span><span class="riski">Riski</span></div>' +
+    [["32",'32″'],["25",'25″'],["27-144",'27″ 144Hz'],["27-200",'27″ 200Hz']].map(([id, nama]) =>
+      `<div class="item"><strong class="grow">${nama}</strong>${["workshop_andri","workshop_riski"].map(ws => {
+        const n = bisaRakit(s.stok, ws, id); return `<span class="qty ${n ? "" : "nol"}">${n}</span>`; }).join("")}</div>`).join("");
+  $("#restok").innerHTML = barang.sort((a, b) => a.status.localeCompare(b.status)).map(i =>
+    `<div class="item"><div class="grow">${esc(i.nama)}</div><span class="tag ${i.status === "HABIS" ? "pending" : "tipis"}">${i.status === "HABIS" ? "Habis" : "Menipis"}</span></div>`).join("") ||
+    '<div class="item">Semua stok aman.</div>';
+}
 async function muat(tab) {
   try {
+    if (tab === "beranda") await muatBeranda();
     if (tab === "order") {
       const r = await rpc("list_orders", {p_token:token()});
       const lokal = orderLokal();
@@ -334,7 +364,7 @@ async function tampilApp() {
   isiSelect($("#ps"), PS, true); $("#ps").firstChild.textContent = "Tanpa PS";
   isiSelect($("#mItem"), masterItems, false);
   if (!document.querySelector(".addon")) $("#addons").appendChild(addonRow());
-  muat("order"); kirimAntrean();
+  kirimAntrean().finally(() => { muat("beranda"); muat("order"); });
 }
 (async () => {
   bannerAntrean();
