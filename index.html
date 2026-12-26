@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#334155">
+<title>prostok</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="banner" class="banner" hidden></div>
+
+<section id="login" class="login">
+  <h1>prostok</h1>
+  <p class="muted">Stok gudang &amp; workshop</p>
+  <form id="loginForm">
+    <label>Nama
+      <select id="loginNama" required>
+        <option>Arya</option><option>Rifki</option><option>Fikri</option>
+      </select>
+    </label>
+    <label>PIN
+      <input id="loginPin" type="password" inputmode="numeric" autocomplete="current-password" required>
+    </label>
+    <p id="loginError" class="error" role="alert"></p>
+    <button class="primary big" type="submit">Masuk</button>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header>
+    <strong>prostok</strong>
+    <span id="who" class="muted"></span>
+    <span class="spacer"></span>
+    <button id="pinBtn" class="ghost" type="button">Ganti PIN</button>
+    <button id="logoutBtn" class="ghost" type="button">Keluar</button>
+  </header>
+
+  <main>
+    <section id="tab-order" class="tab">
+      <form id="orderForm">
+        <fieldset>
+          <legend>Dikerjakan di workshop</legend>
+          <div class="seg">
+            <label class="andri"><input type="radio" name="workshop" value="workshop_andri" required> Andri</label>
+            <label class="riski"><input type="radio" name="workshop" value="workshop_riski"> Riski</label>
+          </div>
+        </fieldset>
+        <label>Customer <input id="customer" autocomplete="off" placeholder="Nama customer"></label>
+        <div class="row">
+          <label>Paket
+            <select id="paket" required>
+              <option value="">Pilih</option>
+              <option value="32">32 inch</option>
+              <option value="25">25 inch</option>
+              <option value="27-144">27 inch 144Hz</option>
+              <option value="27-200">27 inch 200Hz</option>
+            </select>
+          </label>
+          <label>Qty <input id="qty" type="number" min="1" value="1" required></label>
+        </div>
+        <label>Merek layar
+          <select id="merek" required>
+            <option value="">Pilih</option>
+            <option>TCL</option><option>Samsung</option><option>MSI</option>
+            <option>Tanpa Layar</option><option>Bawa Layar Sendiri</option>
+          </select>
+        </label>
+        <label>PS <select id="ps"><option value="">Tanpa PS</option></select></label>
+        <div id="addons"></div>
+        <button id="addAddon" class="ghost" type="button">+ Add-on</button>
+        <div id="preview" class="preview" aria-live="polite"></div>
+        <p id="orderError" class="error" role="alert"></p>
+        <button class="primary big" type="submit">Proses order</button>
+      </form>
+      <div id="orderResult" aria-live="polite"></div>
+      <h2>Order terakhir</h2>
+      <div id="orders" class="list"></div>
+    </section>
+
+    <section id="tab-stok" class="tab" hidden>
+      <div class="seg" id="lokasiSeg">
+        <button type="button" data-lok="gudang" class="on">Gudang</button>
+        <button type="button" data-lok="workshop_andri" class="andri">Andri</button>
+        <button type="button" data-lok="workshop_riski" class="riski">Riski</button>
+      </div>
+      <input id="cariStok" type="search" placeholder="Cari barang" aria-label="Cari barang">
+      <p id="stokTotal" class="muted"></p>
+      <div id="stok" class="list"></div>
+    </section>
+
+    <section id="tab-mutasi" class="tab" hidden>
+      <form id="mutasiForm">
+        <label>Jenis
+          <select id="mJenis" required>
+            <option value="masuk">Masuk gudang</option>
+            <option value="keluar">Keluar gudang</option>
+            <option value="kirim">Kirim ke workshop</option>
+            <option value="masuk_workshop">Masuk workshop langsung</option>
+            <option value="keluar_workshop">Keluar workshop</option>
+          </select>
+        </label>
+        <label id="mWorkshopWrap" hidden>Workshop
+          <select id="mWorkshop">
+            <option value="workshop_andri">Andri</option>
+            <option value="workshop_riski">Riski</option>
+          </select>
+        </label>
+        <label>Barang <select id="mItem" required></select></label>
+        <label>Qty <input id="mQty" type="number" min="1" value="1" required></label>
+        <p id="mutasiError" class="error" role="alert"></p>
+        <button class="primary big" type="submit">Simpan mutasi</button>
+      </form>
+      <h2>Mutasi terakhir</h2>
+      <div id="mutasi" class="list"></div>
+    </section>
+
+    <section id="tab-kurang" class="tab" hidden>
+      <h2>Kekurangan</h2>
+      <div id="kurang" class="list"></div>
+    </section>
+  </main>
+
+  <nav>
+    <button type="button" data-tab="order" class="on">Order</button>
+    <button type="button" data-tab="stok">Stok</button>
+    <button type="button" data-tab="mutasi">Mutasi</button>
+    <button type="button" data-tab="kurang">Kurang</button>
+  </nav>
+</div>
+
+<dialog id="pinDialog">
+  <form id="pinForm" method="dialog">
+    <h2>Ganti PIN</h2>
+    <label>PIN lama <input id="pinLama" type="password" inputmode="numeric" required></label>
+    <label>PIN baru (4–8 digit) <input id="pinBaru" type="password" inputmode="numeric" pattern="[0-9]{4,8}" required></label>
+    <p id="pinError" class="error" role="alert"></p>
+    <div class="row">
+      <button class="ghost" type="button" id="pinCancel">Batal</button>
+      <button class="primary" type="submit">Simpan</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
