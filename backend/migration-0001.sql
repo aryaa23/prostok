@@ -142,12 +142,10 @@ begin
  if uid is null then return jsonb_build_object('ok',false,'error','Sesi tidak valid'); end if;
  perform pg_advisory_xact_lock(7281);
  select * into o from orders where client_id=p_client_id;
- if o.id is not null then if o.payload is distinct from p then return jsonb_build_object('ok',false,'error','client_id sama payload beda: konflik, order lama tidak diubah','order_id',o.id); end if; return jsonb_build_object('ok',true,'order_id',o.id,'id_order',o.id,'tanggal',o.tanggal,'status',o.status,'keterangan',o.keterangan,'duplikat',true); end if;
+ if o.id is not null then if o.payload is distinct from p then return jsonb_build_object('ok',false,'error','client_id sama payload beda: konflik, order lama tidak diubah','order_id',o.id); end if; if o.status='selesai' then return jsonb_build_object('ok',true,'order_id',o.id,'id_order',o.id,'tanggal',o.tanggal,'status',o.status,'keterangan',o.keterangan,'duplikat',true); end if; delete from shortages where order_id=o.id; delete from orders where id=o.id; end if;
  ws:=p->>'workshop'; qord:=nullif(p->>'qty','')::int;
  if ws not in ('workshop_andri','workshop_riski') or coalesce(p->>'paket','')='' or coalesce(p->>'merek_layar','')='' or qord is null or qord<=0 then
    alasan:='Workshop, paket, merek layar, dan qty > 0 wajib diisi';
- elsif p->>'paket'='bawa-sendiri-27' then
-   alasan:='Bawa Layar Sendiri 27 inci belum diputuskan Arya';
  elsif not exists(select 1 from package_components where paket=p->>'paket' and merek_layar=p->>'merek_layar')
        and p->>'paket'<>'tanpa-layar' then
    alasan:='Merek layar tidak sesuai paket';
