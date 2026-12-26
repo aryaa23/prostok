@@ -20,23 +20,21 @@ begin
  return jsonb_build_object('ok',true,'stok',(select coalesce(jsonb_agg(jsonb_build_object(
    'item',nama,'lokasi',location_id,'stok',stok) order by location_id,nama),'[]') from stock_balances));
 end $$;
-create or replace function public.list_orders(p_token text) returns jsonb
+create or replace function public.list_orders(p_token text,p_limit int default 100) returns jsonb
 language plpgsql security definer set search_path=public as $$
 begin
  if auth_user(p_token) is null then return jsonb_build_object('ok',false,'error','Sesi tidak valid'); end if;
- return jsonb_build_object('ok',true,'orders',(select coalesce(jsonb_agg(jsonb_build_object(
-   'id_order',id,'tanggal',tanggal,'customer',customer,'workshop',workshop,'paket',paket,
-   'merek_layar',merek_layar,'ps',ps,'qty',qty,'status',status,'keterangan',keterangan)
-   order by id desc),'[]') from orders));
+ return jsonb_build_object('ok',true,'orders',(select coalesce(jsonb_agg(x),'[]') from
+  (select jsonb_build_object('id_order',id,'tanggal',tanggal,'customer',customer,'workshop',workshop,'paket',paket,'merek_layar',merek_layar,'ps',ps,'qty',qty,'status',status,'keterangan',keterangan) x
+   from orders order by id desc limit least(greatest(p_limit,1),500)) s));
 end $$;
-create or replace function public.list_mutations(p_token text) returns jsonb
+create or replace function public.list_mutations(p_token text,p_limit int default 100) returns jsonb
 language plpgsql security definer set search_path=public as $$
 begin
  if auth_user(p_token) is null then return jsonb_build_object('ok',false,'error','Sesi tidak valid'); end if;
- return jsonb_build_object('ok',true,'mutasi',(select coalesce(jsonb_agg(jsonb_build_object(
-   'id',s.id,'item',i.nama,'lokasi',s.location_id,'qty',s.qty,'jenis',s.jenis,'ref',s.ref,
-   'transfer_id',s.transfer_id,'waktu',s.created_at) order by s.id desc),'[]')
-   from stock_ledger s join items i on i.id=s.item_id));
+ return jsonb_build_object('ok',true,'mutasi',(select coalesce(jsonb_agg(x),'[]') from
+  (select jsonb_build_object('id',s.id,'item',i.nama,'lokasi',s.location_id,'qty',s.qty,'jenis',s.jenis,'ref',s.ref,'transfer_id',s.transfer_id,'waktu',s.created_at) x
+   from stock_ledger s join items i on i.id=s.item_id order by s.id desc limit least(greatest(p_limit,1),500)) s));
 end $$;
 create or replace function public.list_shortages(p_token text) returns jsonb
 language plpgsql security definer set search_path=public as $$
@@ -52,9 +50,11 @@ language plpgsql security definer set search_path=public as $$
 begin
  if auth_user(p_token) is null then return jsonb_build_object('ok',false,'error','Sesi tidak valid'); end if;
  return jsonb_build_object('ok',true,
-  'items',(select coalesce(jsonb_agg(nama order by nama),'[]') from items where aktif),
+  'items',(select coalesce(jsonb_agg(jsonb_build_object('nama',i.nama,'kategori',i.kategori,'min_stok',i.min_stok,
+    'status',case when coalesce(sum(b.stok),0)<=0 then 'HABIS' when coalesce(sum(b.stok),0)<=i.min_stok then 'MENIPIS' else 'AMAN' end)
+    order by i.kategori,i.nama),'[]') from items i left join stock_balances b on b.item_id=i.id where i.aktif group by i.id),
   'lokasi',(select coalesce(jsonb_agg(jsonb_build_object('id',id,'nama',nama)),'[]') from locations));
 end $$;
 grant execute on function public.check_session(text),public.logout(text),public.get_stock(text),
- public.list_orders(text),public.list_mutations(text),public.list_shortages(text),public.get_master(text)
+ public.list_orders(text,int),public.list_mutations(text,int),public.list_shortages(text),public.get_master(text)
  to anon,authenticated;

@@ -1,5 +1,5 @@
 window.PROSTOK_CONFIG = {
   supabaseUrl: "https://yjzgnmglifczltrrwkop.supabase.co",
-  // Isi publishable/anon key project prostok di sini. JANGAN service role.
-  anonKey: "ISI_PUBLISHABLE_KEY"
+  // Publishable key project prostok. JANGAN service role.
+  anonKey: "sb_publishable_Fak_zLxLsNNudZ4lKjbf8w_g2U0JTAM"
 };

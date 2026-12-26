@@ -110,7 +110,8 @@ insert into public.package_components values
 ('27-144','MSI','Monitor 27 Inch 144Hz MSI','workshop',1),
 ('27-200','MSI','Monitor 27 Inch 200Hz MSI','workshop',1),
 ('bawa-sendiri-25','Bawa Layar Sendiri','HDMI 25 INCH','workshop',1),('bawa-sendiri-25','Bawa Layar Sendiri','Kabel Power 3m','gudang',1),
-('bawa-sendiri-32','Bawa Layar Sendiri','HDMI 32 INCH','workshop',1),('bawa-sendiri-32','Bawa Layar Sendiri','Kabel Power 3m','gudang',1)
+('bawa-sendiri-32','Bawa Layar Sendiri','HDMI 32 INCH','workshop',1),('bawa-sendiri-32','Bawa Layar Sendiri','Kabel Power 3m','gudang',1),
+('bawa-sendiri-27','Bawa Layar Sendiri','HDMI 32 INCH','workshop',1),('bawa-sendiri-27','Bawa Layar Sendiri','Kabel Power 3m','gudang',1)
 on conflict do nothing;
 
 create or replace function public.auth_user(p_token text) returns bigint
