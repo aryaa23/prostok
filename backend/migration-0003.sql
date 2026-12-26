@@ -10,7 +10,7 @@ begin
    return jsonb_build_object('ok',false,'error','PIN lama salah'); end if;
  if p_pin_baru !~ '^[0-9]{4,8}$' then return jsonb_build_object('ok',false,'error','PIN baru 4-8 digit angka'); end if;
  update app_users set pin_hash=extensions.crypt(p_pin_baru,extensions.gen_salt('bf')) where id=uid;
- delete from sessions where user_id=uid and token_hash<>extensions.encode(extensions.digest(p_token,'sha256'),'hex');
+ delete from sessions where user_id=uid and token_hash<>encode(extensions.digest(p_token,'sha256'),'hex');
  return jsonb_build_object('ok',true);
 end $$;
 grant execute on function public.change_pin(text,text,text) to anon,authenticated;
