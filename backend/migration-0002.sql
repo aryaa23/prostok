@@ -50,9 +50,10 @@ language plpgsql security definer set search_path=public as $$
 begin
  if auth_user(p_token) is null then return jsonb_build_object('ok',false,'error','Sesi tidak valid'); end if;
  return jsonb_build_object('ok',true,
-  'items',(select coalesce(jsonb_agg(jsonb_build_object('nama',i.nama,'kategori',i.kategori,'min_stok',i.min_stok,
-    'status',case when coalesce(sum(b.stok),0)<=0 then 'HABIS' when coalesce(sum(b.stok),0)<=i.min_stok then 'MENIPIS' else 'AMAN' end)
-    order by i.kategori,i.nama),'[]') from items i left join stock_balances b on b.item_id=i.id where i.aktif group by i.id),
+  'items',(select coalesce(jsonb_agg(x order by x->>'kategori',x->>'nama'),'[]') from
+   (select jsonb_build_object('nama',i.nama,'kategori',i.kategori,'min_stok',i.min_stok,
+     'status',case when coalesce(sum(b.stok),0)<=0 then 'HABIS' when coalesce(sum(b.stok),0)<=i.min_stok then 'MENIPIS' else 'AMAN' end) x
+    from items i left join stock_balances b on b.item_id=i.id where i.aktif group by i.id) s),
   'lokasi',(select coalesce(jsonb_agg(jsonb_build_object('id',id,'nama',nama)),'[]') from locations));
 end $$;
 grant execute on function public.check_session(text),public.logout(text),public.get_stock(text),
