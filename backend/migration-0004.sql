@@ -141,7 +141,7 @@ begin
  if s.id is null then return jsonb_build_object('ok',false,'error','Sesi opname tidak ada'); end if;
  if s.status='approved' then return jsonb_build_object('ok',true,'status','approved','duplikat',true); end if;
  if s.status<>'review' then return jsonb_build_object('ok',false,'error','Opname tidak dalam status review'); end if;
- if s.created_by=uid or exists(select 1 from opname_items where session_id=p_session and counted_by=uid) then
+ if p_approve and (s.created_by=uid or exists(select 1 from opname_items where session_id=p_session and counted_by=uid)) then
    return jsonb_build_object('ok',false,'error','Pembuat/penghitung tidak boleh menyetujui opname ini'); end if;
  if not p_approve then
    update opname_sessions set status='rejected',approved_by=uid,decided_at=now() where id=p_session;
