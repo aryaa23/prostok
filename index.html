@@ -48,11 +48,17 @@
     <section id="tab-beranda" class="tab">
       <div class="pagehead"><div><h1>Overview</h1><p>Ringkasan operasional</p></div><time id="tanggalHari"></time></div>
       <div id="angka" class="angka" aria-live="polite"></div>
-      <h2>Bisa dirakit sekarang</h2>
-      <div id="rakit" class="list"></div>
-      <p class="muted kecil">Dihitung per paket. Kabel Power 3m gudang dipakai bersama kedua workshop.</p>
-      <h2>Perlu diisi ulang</h2>
-      <div id="restok" class="list"></div>
+      <div class="dashgrid">
+        <section class="panel kapasitas">
+          <div class="panelhead"><div><h2>Bisa dirakit sekarang</h2><p>Kapasitas produksi per paket dan workshop</p></div></div>
+          <div id="rakit" class="list matrix"></div>
+          <p class="muted kecil">Dihitung per paket. Kabel Power 3m gudang dipakai bersama kedua workshop.</p>
+        </section>
+        <section class="panel perhatian">
+          <div class="panelhead"><div><h2>Perlu diisi ulang</h2><p>Barang habis dan menipis</p></div></div>
+          <div id="restok" class="list alerts"></div>
+        </section>
+      </div>
     </section>
 
     <section id="tab-order" class="tab" hidden>

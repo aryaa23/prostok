@@ -173,3 +173,35 @@ dialog{border-radius:16px;box-shadow:0 20px 50px rgba(15,23,42,.18)}
 .dropdown button:hover{background:#F1F5F9}
 #rakit .item,#restok .item{min-height:52px}
 @media(max-width:640px){.pagehead h1{font-size:23px}.pagehead time{display:none}.angka{grid-template-columns:repeat(3,1fr);gap:8px}.angka div{padding:12px}.angka div::before{display:none}.angka b{font-size:24px}}
+
+/* ===== SaaS v3: komposisi dashboard baru ===== */
+#tab-beranda .pagehead{margin-bottom:14px}
+.angka{display:flex;background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.angka div{flex:1;border:0;border-radius:0;box-shadow:none;padding:18px 20px 16px 52px;background:transparent}
+.angka div+div{border-left:1px solid var(--border)}
+.angka div::before{left:20px;top:20px;width:22px;height:22px;border-radius:7px}
+.angka b{font-size:32px}
+.dashgrid{display:grid;gap:16px;margin-top:16px}
+.panel{background:#fff;border:1px solid var(--border);border-radius:14px;padding:20px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.panelhead{margin-bottom:14px}.panelhead h2{margin:0;font-size:15px;text-transform:none;letter-spacing:-.01em;color:var(--text)}
+.panelhead p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.panel .list{border:0;box-shadow:none;border-radius:0;overflow:visible}
+.matrix .item{display:grid;grid-template-columns:1fr 92px 92px;gap:10px;align-items:center;padding:12px 4px;border-top:1px solid #EEF2F6}
+.matrix .item:first-child{border-top:0;padding-top:2px}
+.matrix .kepala{font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.matrix .kepala span:not(.grow){text-align:center;padding:5px 0;border-radius:999px}
+.matrix .kepala .andri{background:var(--andri-bg)} .matrix .kepala .riski{background:var(--riski-bg)}
+.matrix strong{font-size:17px;letter-spacing:-.02em}
+.matrix .qty{text-align:center;font-size:26px;font-weight:750;letter-spacing:-.03em;padding:8px 0;border-radius:10px;background:#F8FAFC}
+.matrix .qty.nol{background:#FEF2F2;color:#B91C1C}
+.alerts .item{padding:12px 2px;border-top:1px solid #EEF2F6}
+.alerts .item:first-child{border-top:0}
+@media(min-width:900px){.dashgrid{grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);align-items:start}}
+@media(max-width:899px){
+ nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));border:1px solid var(--border);border-radius:18px;padding:6px;box-shadow:0 12px 32px rgba(15,23,42,.14)}
+ nav button{min-height:54px;border-radius:13px;font-size:10.5px}
+ nav button.on{background:#E6F4F1;box-shadow:none}
+ main{padding-bottom:118px}
+ .angka div{padding:14px 10px;text-align:center}.angka div::before{display:none}.angka b{font-size:26px}
+ .panel{padding:16px}.matrix .item{grid-template-columns:1fr 72px 72px}
+}
