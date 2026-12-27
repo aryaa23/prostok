@@ -231,12 +231,71 @@ $("#orderForm").addEventListener("submit", async e => {
     $("#orderError").textContent = "Workshop, paket, merek layar, dan qty wajib diisi."; return;
   }
   const {paketUi, ...payload} = p;
+  if (diedit) payload.tanggal = diedit.tanggal;
   const btn = e.target.querySelector("button[type=submit]"); btn.disabled = true;
   try {
-    const r = await prosesOrder(crypto.randomUUID(), payload);
+    let r;
+    if (diedit) { // edit tidak diantre saat offline: harus langsung ketahuan berhasil atau tidak
+      r = await rpc("edit_order", {p_token:token(), p_order_id:diedit.id_order, p:payload});
+      if (!r.ok) throw new Error(r.error || "Edit gagal");
+      stopEdit();
+    } else r = await prosesOrder(crypto.randomUUID(), payload);
     tampilHasil(r); muat("order"); muat("stok");
   } catch (err) { $("#orderError").textContent = err.message; }
   btn.disabled = false;
+});
+
+/* ---------- Edit & batalkan ---------- */
+let daftarOrder = [], diedit = null, dibatalkan = null;
+function mulaiEdit(o) {
+  const p = o.payload || {};
+  diedit = o;
+  $("#orderForm").reset(); $("#orderResult").innerHTML = ""; $("#orderError").textContent = "";
+  const cek = (nama, nilai) => { const el = document.querySelector(`input[name=${nama}][value="${nilai}"]`); if (el) el.checked = true; };
+  cek("workshop", p.workshop);
+  // tanpa layar / bawa sendiri 27": ukuran tidak tersimpan, user pilih ulang
+  cek("paket", String(p.paket || "").replace("bawa-sendiri-", ""));
+  $("#customer").value = p.customer || ""; $("#merek").value = p.merek_layar || "";
+  $("#ps").value = p.ps || ""; $("#qty").value = p.qty || 1;
+  $("#addons").innerHTML = "";
+  for (const a of p.addons?.length ? p.addons : [{}]) {
+    const row = addonRow(); $("#addons").appendChild(row);
+    if (a.nama) { row.querySelector(".aNama").value = a.nama; row.querySelector(".aQty").value = a.qty; }
+  }
+  $("#editBar").hidden = false; $("#editJudul").textContent = `Edit order #${o.id_order}`;
+  $(".submitbar button").textContent = "Simpan perubahan";
+  preview(); scrollTo(0, 0);
+}
+function stopEdit() {
+  diedit = null;
+  $("#orderForm").reset(); $("#addons").innerHTML = ""; $("#addons").appendChild(addonRow()); preview();
+  $("#editBar").hidden = true; $(".submitbar button").textContent = "Proses order";
+}
+$("#editStop").addEventListener("click", stopEdit);
+function mulaiBatal(o) {
+  dibatalkan = o;
+  $("#batalForm").reset(); $("#batalError").textContent = "";
+  $("#batalJudul").textContent = `Batalkan order #${o.id_order}`;
+  $("#balikWrap").hidden = o.status !== "selesai";
+  $("#batalDialog").showModal();
+}
+$("#batalTutup").addEventListener("click", () => $("#batalDialog").close());
+$("#batalForm").addEventListener("submit", async e => {
+  e.preventDefault(); $("#batalError").textContent = "";
+  const btn = e.target.querySelector("[type=submit]"); btn.disabled = true;
+  try {
+    const r = await rpc("cancel_order", {p_token:token(), p_order_id:dibatalkan.id_order,
+      p_alasan:$("#batalAlasan").value, p_kembalikan:$("#batalBalik").checked});
+    if (!r.ok) throw new Error(r.error || "Gagal membatalkan");
+    if (diedit?.id_order === dibatalkan.id_order) stopEdit();
+    $("#batalDialog").close(); $("#orderResult").innerHTML = ""; muat("order");
+  } catch (err) { $("#batalError").textContent = err.message; }
+  btn.disabled = false;
+});
+$("#orders").addEventListener("click", e => {
+  const b = e.target.closest("[data-edit],[data-batal]"); if (!b) return;
+  const o = daftarOrder.find(x => String(x.id_order) === (b.dataset.edit || b.dataset.batal));
+  b.dataset.edit ? mulaiEdit(o) : mulaiBatal(o);
 });
 
 /* ---------- Muat data ---------- */
@@ -277,13 +336,15 @@ async function muat(tab) {
     if (tab === "order") {
       const r = await rpc("list_orders", {p_token:token()});
       const lokal = orderLokal();
-      $("#orders").innerHTML = (r.orders || []).slice(0, 20).map(o => `
+      daftarOrder = r.orders || [];
+      $("#orders").innerHTML = daftarOrder.slice(0, 20).map(o => `
         <div class="item"><div class="grow">
           <strong>#${esc(o.id_order)} ${esc(o.customer || "-")}</strong>
           <small>${esc(o.paket)} · ${esc(o.merek_layar)}${o.ps ? " · " + esc(o.ps) : ""} · qty ${esc(o.qty)}${o.keterangan ? " · " + esc(o.keterangan) : ""}</small>
         </div>
         <span class="tag ${o.workshop === "workshop_andri" ? "andri" : "riski"}">${esc(LOK[o.workshop] || o.workshop || "")}</span>
-        <span class="tag ${esc(o.status)}">${o.status === "selesai" ? "Selesai" : "Pending"}</span>
+        <span class="tag ${esc(o.status)}">${{selesai:"Selesai", pending:"Pending", batal:"Batal"}[o.status] || esc(o.status)}</span>
+        ${o.bisa_ubah ? `<span class="aksi"><button type="button" data-edit="${esc(o.id_order)}">Edit</button> <button type="button" data-batal="${esc(o.id_order)}">Batalkan</button></span>` : ""}
         ${o.status === "pending" && lokal[o.id_order] ? `<button type="button" data-retry="${esc(o.id_order)}">Proses ulang</button>` : ""}
         </div>`).join("") || '<div class="item">Belum ada order.</div>';
       document.querySelectorAll("[data-retry]").forEach(b => b.addEventListener("click", async () => {

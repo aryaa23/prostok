@@ -51,6 +51,7 @@
 
     <section id="tab-order" class="tab" hidden>
       <form id="orderForm">
+        <div id="editBar" class="editbar" hidden><strong id="editJudul"></strong><button id="editStop" class="ghost" type="button">Batal edit</button></div>
         <fieldset>
           <legend>Dikerjakan di workshop</legend>
           <div class="seg">
@@ -146,6 +147,19 @@
     <button type="button" data-tab="kurang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg>Kurang</button>
   </nav>
 </div>
+
+<dialog id="batalDialog">
+  <form id="batalForm">
+    <h2 id="batalJudul">Batalkan order</h2>
+    <label>Alasan <input id="batalAlasan" autocomplete="off" required></label>
+    <label id="balikWrap" class="cek"><input id="batalBalik" type="checkbox" checked> Barang kembali ke stok</label>
+    <p id="batalError" class="error" role="alert"></p>
+    <div class="row">
+      <button class="ghost" type="button" id="batalTutup">Tidak jadi</button>
+      <button class="primary bahaya" type="submit">Batalkan order</button>
+    </div>
+  </form>
+</dialog>
 
 <dialog id="pinDialog">
   <form id="pinForm" method="dialog">
