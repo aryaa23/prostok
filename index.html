@@ -35,12 +35,18 @@
     <img src="icon.svg" alt="" width="32" height="32">
     <div class="brand"><strong>prostok</strong><span id="who"></span></div>
     <span class="spacer"></span>
-    <button id="pinBtn" class="ghost" type="button">Ganti PIN</button>
-    <button id="logoutBtn" class="ghost" type="button">Keluar</button>
+    <div class="usermenu">
+      <button id="userMenuBtn" class="ghost" type="button" aria-haspopup="menu" aria-expanded="false">Akun</button>
+      <div id="userMenu" class="dropdown" hidden role="menu">
+        <button id="pinBtn" type="button" role="menuitem">Ganti PIN</button>
+        <button id="logoutBtn" type="button" role="menuitem">Keluar</button>
+      </div>
+    </div>
   </header>
 
   <main>
     <section id="tab-beranda" class="tab">
+      <div class="pagehead"><div><h1>Overview</h1><p>Ringkasan operasional</p></div><time id="tanggalHari"></time></div>
       <div id="angka" class="angka" aria-live="polite"></div>
       <h2>Bisa dirakit sekarang</h2>
       <div id="rakit" class="list"></div>
@@ -50,6 +56,7 @@
     </section>
 
     <section id="tab-order" class="tab" hidden>
+      <div class="pagehead"><div><h1>Order</h1><p>Input dan daftar order workshop</p></div></div>
       <form id="orderForm">
         <div id="editBar" class="editbar" hidden><strong id="editJudul"></strong><button id="editStop" class="ghost" type="button">Batal edit</button></div>
         <fieldset>
@@ -97,6 +104,7 @@
     </section>
 
     <section id="tab-stok" class="tab" hidden>
+      <div class="pagehead"><div><h1>Stok</h1><p>Stok gudang dan workshop</p></div></div>
       <div class="seg" id="lokasiSeg">
         <button type="button" data-lok="gudang" class="on">Gudang</button>
         <button type="button" data-lok="workshop_andri" class="andri">Andri</button>
@@ -108,6 +116,7 @@
     </section>
 
     <section id="tab-mutasi" class="tab" hidden>
+      <div class="pagehead"><div><h1>Mutasi</h1><p>Perpindahan dan pemakaian stok</p></div></div>
       <form id="mutasiForm">
         <label>Jenis
           <select id="mJenis" required>
@@ -134,6 +143,7 @@
     </section>
 
     <section id="tab-opname" class="tab" hidden>
+      <div class="pagehead"><div><h1>Opname</h1><p>Hitung fisik dan persetujuan</p></div></div>
       <h2>Stok opname</h2>
       <p class="muted kecil">Hitung fisik tanpa lihat angka sistem. Admin lain yang menyetujui.</p>
       <div class="seg">
@@ -147,6 +157,7 @@
     </section>
 
     <section id="tab-kurang" class="tab" hidden>
+      <div class="pagehead"><div><h1>Kekurangan</h1><p>Barang yang perlu diisi ulang</p></div></div>
       <h2>Kekurangan</h2>
       <div id="kurang" class="list"></div>
     </section>

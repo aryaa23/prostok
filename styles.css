@@ -156,3 +156,20 @@ dialog{border-radius:16px;box-shadow:0 20px 50px rgba(15,23,42,.18)}
  .tiles{grid-template-columns:repeat(4,1fr)}
 }
 @media(max-width:420px){main{padding:18px 14px 112px}.angka b{font-size:26px}nav button{font-size:11px;padding:4px 2px}}
+
+/* ===== SaaS v2: page header, KPI, user menu ===== */
+.pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:4px 0 20px}
+.pagehead h1{margin:0;font-size:26px;font-weight:750;letter-spacing:-.03em}
+.pagehead p{margin:3px 0 0;color:var(--muted);font-size:14px}
+.pagehead time{color:var(--muted);font-size:13px;font-weight:500;white-space:nowrap}
+.angka div{position:relative;padding:14px 16px 14px 44px;font-size:12.5px;font-weight:550}
+.angka div::before{content:"";position:absolute;left:16px;top:18px;width:18px;height:18px;border-radius:6px;background:#E6F4F1}
+.angka .ada{border-top:1px solid var(--border);padding-top:14px}
+.angka .ada::before{background:#FEF3C7}
+.angka b{font-size:28px}
+.usermenu{position:relative}
+.dropdown{position:absolute;right:0;top:calc(100% + 8px);min-width:180px;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 12px 32px rgba(15,23,42,.12);padding:6px;z-index:30}
+.dropdown button{display:block;width:100%;border:0;background:transparent;text-align:left;min-height:42px;padding:9px 12px;border-radius:8px;font-size:14px}
+.dropdown button:hover{background:#F1F5F9}
+#rakit .item,#restok .item{min-height:52px}
+@media(max-width:640px){.pagehead h1{font-size:23px}.pagehead time{display:none}.angka{grid-template-columns:repeat(3,1fr);gap:8px}.angka div{padding:12px}.angka div::before{display:none}.angka b{font-size:24px}}

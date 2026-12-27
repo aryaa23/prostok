@@ -479,3 +479,9 @@ document.querySelectorAll("[data-opname-lokasi]").forEach(b=>b.onclick=async()=>
   if(!r.ok){$("#opnameError").textContent=r.error||"Gagal memulai opname";return}
   await muatOpname(); bukaOpname(r.session_id);
 });
+
+/* UI: tanggal overview + menu akun */
+(()=>{const t=$("#tanggalHari");if(t)t.textContent=new Date().toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const btn=$("#userMenuBtn"),menu=$("#userMenu");
+if(btn&&menu){btn.onclick=e=>{e.stopPropagation();menu.hidden=!menu.hidden;btn.setAttribute("aria-expanded",String(!menu.hidden))};
+document.addEventListener("click",()=>{menu.hidden=true;btn.setAttribute("aria-expanded","false")})}})();
