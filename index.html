@@ -133,6 +133,19 @@
       <div id="mutasi" class="list"></div>
     </section>
 
+    <section id="tab-opname" class="tab" hidden>
+      <h2>Stok opname</h2>
+      <p class="muted kecil">Hitung fisik tanpa lihat angka sistem. Admin lain yang menyetujui.</p>
+      <div class="seg">
+        <button type="button" class="ghost" data-opname-lokasi="gudang">Mulai Gudang</button>
+        <button type="button" class="ghost andri" data-opname-lokasi="workshop_andri">Mulai Andri</button>
+        <button type="button" class="ghost riski" data-opname-lokasi="workshop_riski">Mulai Riski</button>
+      </div>
+      <p id="opnameError" class="error" role="alert"></p>
+      <div id="opnameSesi" class="list"></div>
+      <div id="opnameDetail"></div>
+    </section>
+
     <section id="tab-kurang" class="tab" hidden>
       <h2>Kekurangan</h2>
       <div id="kurang" class="list"></div>
@@ -144,6 +157,7 @@
     <button type="button" data-tab="order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM9 5H6v15h12V5h-3M9 12h6M9 16h4"/></svg>Order</button>
     <button type="button" data-tab="stok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg>Stok</button>
     <button type="button" data-tab="mutasi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg>Mutasi</button>
+    <button type="button" data-tab="opname"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM9 5H6v15h12V5h-3M9 13l2 2 4-4"/></svg>Opname</button>
     <button type="button" data-tab="kurang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg>Kurang</button>
   </nav>
 </div>

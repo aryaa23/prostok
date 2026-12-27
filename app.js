@@ -365,6 +365,7 @@ async function muat(tab) {
         <span class="qty">${m.qty > 0 ? "+" : ""}${esc(m.qty)}</span></div>`).join("") ||
         '<div class="item">Belum ada mutasi.</div>';
     }
+    if (tab === "opname") await muatOpname();
     if (tab === "kurang") {
       const r = await rpc("list_shortages", {p_token:token()});
       $("#kurang").innerHTML = (r.kekurangan || []).map(k => `
@@ -436,3 +437,45 @@ async function tampilApp() {
   }
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 })();
+
+/* Opname: blind count, review, approve admin tidak terlibat */
+let opnameAktif=null;
+async function muatOpname(){
+  const r=await rpc("opname_sessions_list",{p_token:token(),p_limit:50});
+  const box=$("#opnameSesi");
+  if(!r.ok){$("#opnameError").textContent=r.error||"Gagal memuat opname";return}
+  box.innerHTML=(r.sesi||[]).map(s=>`<div class="item"><div><b>${s.lokasi}</b><small>${s.status} · ${s.pembuat} · ${s.waktu||""}</small></div><button type="button" class="ghost" data-opname-buka="${s.session_id}">Buka</button></div>`).join("")||'<p class="muted">Belum ada sesi opname.</p>';
+  box.querySelectorAll("[data-opname-buka]").forEach(b=>b.onclick=()=>bukaOpname(b.dataset.opnameBuka));
+}
+async function bukaOpname(id){
+  const r=await rpc("opname_list",{p_token:token(),p_session:id});
+  if(!r.ok){$("#opnameError").textContent=r.error||"Gagal membuka sesi";return}
+  opnameAktif=r;
+  const draft=r.status==="draft", review=r.status==="review";
+  $("#opnameDetail").innerHTML=`<h2>${r.lokasi} · ${r.status}</h2>`+
+   r.items.map(i=>`<div class="item"><div><b>${i.item}</b><small>${i.kategori||""}${draft?"":" · sistem "+i.system_qty+" · selisih "+i.selisih}</small></div>
+   ${draft?`<input type="number" min="0" inputmode="numeric" value="${i.counted_qty??""}" data-opname-item="${i.item}" aria-label="Hitungan ${i.item}">`:`<b>${i.counted_qty??"-"}</b>`}</div>`).join("")+
+   (draft?'<button type="button" class="primary big" id="opnameSubmit">Kirim untuk disetujui</button>':"")+
+   (review?'<div class="row"><button type="button" class="primary" id="opnameApprove">Setujui</button><button type="button" class="ghost" id="opnameReject">Tolak</button></div>':"");
+  document.querySelectorAll("[data-opname-item]").forEach(inp=>inp.onchange=async()=>{
+    const s=await rpc("opname_save",{p_token:token(),p_session:id,p_item:inp.dataset.opnameItem,p_counted:+inp.value});
+    $("#opnameError").textContent=s.ok?"":(s.error||"Gagal menyimpan");
+  });
+  const sub=$("#opnameSubmit"); if(sub)sub.onclick=async()=>{
+    const s=await rpc("opname_submit",{p_token:token(),p_session:id});
+    if(!s.ok){$("#opnameError").textContent=s.error+(s.belum?` (${s.belum} item)`:"");return}
+    await muatOpname(); bukaOpname(id);
+  };
+  const dec=async ok=>{
+    const s=await rpc("opname_decide",{p_token:token(),p_session:id,p_approve:ok});
+    if(!s.ok){$("#opnameError").textContent=s.error||"Gagal memutuskan";return}
+    await muatOpname(); bukaOpname(id);
+  };
+  const ap=$("#opnameApprove"); if(ap)ap.onclick=()=>dec(true);
+  const rj=$("#opnameReject"); if(rj)rj.onclick=()=>dec(false);
+}
+document.querySelectorAll("[data-opname-lokasi]").forEach(b=>b.onclick=async()=>{
+  const r=await rpc("opname_start",{p_token:token(),p_location:b.dataset.opnameLokasi});
+  if(!r.ok){$("#opnameError").textContent=r.error||"Gagal memulai opname";return}
+  await muatOpname(); bukaOpname(r.session_id);
+});
