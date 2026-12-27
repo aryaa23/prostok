@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0F766E">
+<meta name="theme-color" content="#0B1220">
 <title>prostok</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
@@ -31,38 +31,51 @@
 </section>
 
 <div id="app" hidden>
-  <header>
-    <img src="icon.svg" alt="" width="32" height="32">
-    <div class="brand"><strong>prostok</strong><span id="who"></span></div>
-    <span class="spacer"></span>
-    <div class="usermenu">
-      <button id="userMenuBtn" class="ghost" type="button" aria-haspopup="menu" aria-expanded="false">Akun</button>
-      <div id="userMenu" class="dropdown" hidden role="menu">
-        <button id="pinBtn" type="button" role="menuitem">Ganti PIN</button>
-        <button id="logoutBtn" type="button" role="menuitem">Keluar</button>
-      </div>
+  <aside id="sidebar" aria-label="Menu utama">
+    <div class="logo"><img src="icon.svg" alt="" width="30" height="30"><strong>prostok</strong><button id="collapseBtn" type="button" aria-label="Ciutkan menu">«</button></div>
+    <nav>
+      <p>Ringkasan</p><button type="button" data-tab="beranda" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z"/></svg><span>Overview</span></button>
+      <p>Operasional</p><button type="button" data-tab="order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM9 5H6v15h12V5h-3M9 12h6M9 16h4"/></svg><span>Order</span></button><button type="button" data-tab="stok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg><span>Stok</span></button><button type="button" data-tab="mutasi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span>Mutasi</span></button>
+      <p>Kontrol</p><button type="button" data-tab="opname"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 12h7M4 18h6M13 17l2.5 2.5L20 14"/></svg><span>Opname</span></button><button type="button" data-tab="kurang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg><span>Kekurangan</span></button>
+    </nav>
+    <div class="profile">
+      <div class="me"><span id="avatar" class="avatar"></span><div><strong id="whoNama"></strong><span id="whoRole"></span></div></div>
+      <button id="pinBtn" type="button">Ganti PIN</button>
+      <button id="logoutBtn" type="button">Keluar</button>
     </div>
+  </aside>
+  <div id="scrim" hidden></div>
+
+  <header class="topbar">
+    <img src="icon.svg" alt="" width="28" height="28">
+    <strong id="judulHalaman">Overview</strong>
+    <button id="menuBtn" type="button" class="avatar" aria-label="Buka menu akun" aria-controls="sidebar"></button>
   </header>
 
   <main>
     <section id="tab-beranda" class="tab">
-      <div class="pagehead"><div><h1>Overview</h1><p>Ringkasan operasional</p></div><time id="tanggalHari"></time></div>
-      <div id="angka" class="angka" aria-live="polite"></div>
-      <div class="dashgrid">
-        <section class="panel kapasitas">
-          <div class="panelhead"><div><h2>Bisa dirakit sekarang</h2><p>Kapasitas produksi per paket dan workshop</p></div></div>
-          <div id="rakit" class="list matrix"></div>
-          <p class="muted kecil">Dihitung per paket. Kabel Power 3m gudang dipakai bersama kedua workshop.</p>
+      <div class="pagehead"><div><h1>Overview</h1><p>Ringkasan operasional · <time id="tanggalHari"></time></p></div><div class="actions"><button type="button" class="secondary" data-go="mutasi">Catat mutasi</button><button type="button" class="primary" data-go="order">Buat order</button></div></div>
+      <div id="angka" class="kpi" aria-live="polite"></div>
+      <div class="dash">
+        <section class="block">
+          <div class="blockhead"><h2>Kapasitas rakit</h2><p>Unit yang bisa dirakit sekarang</p></div>
+          <div id="rakit" class="sheet"></div>
+          <p class="note">Dihitung per paket. Kabel Power 3m gudang dipakai bersama kedua workshop.</p>
         </section>
-        <section class="panel perhatian">
-          <div class="panelhead"><div><h2>Perlu diisi ulang</h2><p>Barang habis dan menipis</p></div></div>
-          <div id="restok" class="list alerts"></div>
+        <section class="block">
+          <div class="blockhead"><h2>Perlu perhatian</h2><p>Habis dan menipis</p></div>
+          <div id="restok" class="sheet"></div>
+        </section>
+        <section class="block">
+          <div class="blockhead"><h2>Aktivitas terbaru</h2><p>Dari buku mutasi</p></div>
+          <div id="aktivitas" class="sheet"></div>
         </section>
       </div>
     </section>
 
-    <section id="tab-order" class="tab" hidden>
-      <div class="pagehead"><div><h1>Order</h1><p>Input dan daftar order workshop</p></div></div>
+    <section id="tab-order" class="tab split" data-view="data" hidden>
+      <div class="pagehead"><div><h1>Order</h1><p>Order perakitan per workshop</p></div><div class="actions"><div class="viewswitch" role="group" aria-label="Tampilan order"><button type="button" data-view="data" class="on">Riwayat</button><button type="button" data-view="form">Buat order</button></div></div></div>
+      <div class="pane-form">
       <form id="orderForm">
         <div id="editBar" class="editbar" hidden><strong id="editJudul"></strong><button id="editStop" class="ghost" type="button">Batal edit</button></div>
         <fieldset>
@@ -104,25 +117,29 @@
         <p id="orderError" class="error" role="alert"></p>
         <div class="submitbar"><button class="primary big" type="submit">Proses order</button></div>
       </form>
-      <div id="orderResult" aria-live="polite"></div>
-      <h2>Order terakhir</h2>
-      <div id="orders" class="list"></div>
+      </div>
+      <div class="pane-data">
+        <div id="orderResult" aria-live="polite"></div>
+        <div class="toolbar"><input id="cariOrder" type="search" placeholder="Cari customer atau nomor order" aria-label="Cari customer atau nomor order"><div class="chips" id="filterOrder"><button type="button" data-f="" class=on>Semua</button><button type="button" data-f="pending">Pending</button><button type="button" data-f="selesai">Selesai</button><button type="button" data-f="batal">Batal</button></div></div>
+        <div id="orders" class="sheet"></div>
+      </div>
     </section>
 
     <section id="tab-stok" class="tab" hidden>
-      <div class="pagehead"><div><h1>Stok</h1><p>Stok gudang dan workshop</p></div></div>
-      <div class="seg" id="lokasiSeg">
+      <div class="pagehead"><div><h1>Stok</h1><p>Persediaan gudang dan workshop</p></div><div class="actions"><button type="button" class="primary" data-go="mutasi">Catat mutasi</button></div></div>
+      <div class="segmented" id="lokasiSeg">
         <button type="button" data-lok="gudang" class="on">Gudang</button>
-        <button type="button" data-lok="workshop_andri" class="andri">Andri</button>
-        <button type="button" data-lok="workshop_riski" class="riski">Riski</button>
+        <button type="button" data-lok="workshop_andri">Andri</button>
+        <button type="button" data-lok="workshop_riski">Riski</button>
       </div>
-      <input id="cariStok" type="search" placeholder="Cari barang" aria-label="Cari barang">
-      <p id="stokTotal" class="muted"></p>
-      <div id="stok" class="list"></div>
+      <div class="toolbar"><input id="cariStok" type="search" placeholder="Cari barang" aria-label="Cari barang"><div class="chips" id="filterStok"><button type="button" data-f="" class=on>Semua</button><button type="button" data-f="ada">Ada stok</button><button type="button" data-f="kosong">Kosong</button></div></div>
+      <p id="stokTotal" class="note"></p>
+      <div id="stok" class="sheet"></div>
     </section>
 
-    <section id="tab-mutasi" class="tab" hidden>
-      <div class="pagehead"><div><h1>Mutasi</h1><p>Perpindahan dan pemakaian stok</p></div></div>
+    <section id="tab-mutasi" class="tab split" data-view="data" hidden>
+      <div class="pagehead"><div><h1>Mutasi</h1><p>Barang masuk, keluar, dan kirim ke workshop</p></div><div class="actions"><div class="viewswitch" role="group" aria-label="Tampilan mutasi"><button type="button" data-view="data" class="on">Riwayat</button><button type="button" data-view="form">Catat mutasi</button></div></div></div>
+      <div class="pane-form">
       <form id="mutasiForm">
         <label>Jenis
           <select id="mJenis" required>
@@ -144,40 +161,37 @@
         <p id="mutasiError" class="error" role="alert"></p>
         <button class="primary big" type="submit">Simpan mutasi</button>
       </form>
-      <h2>Mutasi terakhir</h2>
-      <div id="mutasi" class="list"></div>
+      </div>
+      <div class="pane-data">
+        <div class="toolbar"><input id="cariMutasi" type="search" placeholder="Cari barang" aria-label="Cari barang"></div>
+        <div id="mutasi" class="sheet"></div>
+      </div>
     </section>
 
     <section id="tab-opname" class="tab" hidden>
-      <div class="pagehead"><div><h1>Opname</h1><p>Hitung fisik dan persetujuan</p></div></div>
-      <h2>Stok opname</h2>
-      <p class="muted kecil">Hitung fisik tanpa lihat angka sistem. Admin lain yang menyetujui.</p>
-      <div class="seg">
-        <button type="button" class="ghost" data-opname-lokasi="gudang">Mulai Gudang</button>
-        <button type="button" class="ghost andri" data-opname-lokasi="workshop_andri">Mulai Andri</button>
-        <button type="button" class="ghost riski" data-opname-lokasi="workshop_riski">Mulai Riski</button>
+      <div class="pagehead"><div><h1>Stok opname</h1><p>Hitung fisik tanpa melihat angka sistem. Disetujui admin lain.</p></div><div class="actions"></div></div>
+      <div class="start">
+        <span>Mulai hitung</span>
+        <button type="button" class="secondary" data-opname-lokasi="gudang">Gudang</button>
+        <button type="button" class="secondary" data-opname-lokasi="workshop_andri">Andri</button>
+        <button type="button" class="secondary" data-opname-lokasi="workshop_riski">Riski</button>
       </div>
       <p id="opnameError" class="error" role="alert"></p>
-      <div id="opnameSesi" class="list"></div>
       <div id="opnameDetail"></div>
+      <div class="blockhead"><h2>Sesi opname</h2></div>
+      <div id="opnameSesi" class="sheet"></div>
     </section>
 
     <section id="tab-kurang" class="tab" hidden>
-      <div class="pagehead"><div><h1>Kekurangan</h1><p>Barang yang perlu diisi ulang</p></div></div>
-      <h2>Kekurangan</h2>
-      <div id="kurang" class="list"></div>
+      <div class="pagehead"><div><h1>Kekurangan</h1><p>Komponen yang menahan order pending</p></div><div class="actions"><button type="button" class="primary" data-go="mutasi">Catat mutasi</button></div></div>
+      <div class="toolbar"><input id="cariKurang" type="search" placeholder="Cari barang" aria-label="Cari barang"><div class="chips" id="filterKurang"><button type="button" data-f="" class=on>Semua</button><button type="button" data-f="gudang">Gudang</button><button type="button" data-f="workshop_andri">Andri</button><button type="button" data-f="workshop_riski">Riski</button></div></div>
+      <div id="kurang" class="sheet"></div>
     </section>
   </main>
 
-  <nav>
-    <button type="button" data-tab="beranda" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg>Beranda</button>
-    <button type="button" data-tab="order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM9 5H6v15h12V5h-3M9 12h6M9 16h4"/></svg>Order</button>
-    <button type="button" data-tab="stok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg>Stok</button>
-    <button type="button" data-tab="mutasi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg>Mutasi</button>
-    <button type="button" data-tab="opname"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM9 5H6v15h12V5h-3M9 13l2 2 4-4"/></svg>Opname</button>
-    <button type="button" data-tab="kurang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg>Kurang</button>
-  </nav>
+  <div id="tabbar"><button type="button" data-tab="beranda" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z"/></svg><span>Overview</span></button><button type="button" data-tab="stok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg><span>Stok</span></button><button type="button" data-tab="order" class="fab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Order</span></button><button type="button" data-tab="mutasi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span>Mutasi</span></button><button type="button" id="moreBtn" aria-controls="sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Lainnya</span></button></div>
 </div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <dialog id="batalDialog">
   <form id="batalForm">
