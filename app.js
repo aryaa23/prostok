@@ -132,12 +132,13 @@ $("#pinForm").addEventListener("submit", async e => {
 
 /* ---------- Navigasi ---------- */
 const JUDUL = {beranda:"Overview", order:"Order", stok:"Stok", mutasi:"Mutasi", opname:"Stok opname", kurang:"Kekurangan"};
+function keAtas() { scrollTo(0, 0); $("main").scrollTo(0, 0); } // HP: yang scroll <main>, desktop: halaman
 function menu(buka) { $("#sidebar").classList.toggle("open", buka); $("#scrim").hidden = !buka; }
 function bukaTab(tab) {
   document.querySelectorAll("[data-tab]").forEach(x => x.classList.toggle("on", x.dataset.tab === tab));
   document.querySelectorAll(".tab").forEach(t => t.hidden = t.id !== "tab-" + tab);
   $("#judulHalaman").textContent = JUDUL[tab];
-  menu(false); scrollTo(0, 0); muat(tab);
+  menu(false); keAtas(); muat(tab);
 }
 function pilihView(tab, view) {
   const el = $("#tab-" + tab); el.dataset.view = view;
@@ -150,7 +151,34 @@ document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", 
   bukaTab(b.dataset.go); pilihView(b.dataset.go, "form");
 }));
 $("#menuBtn").addEventListener("click", () => menu(true));
-$("#moreBtn").addEventListener("click", () => menu(true));
+/* ---------- More: akun, tema, antrean ---------- */
+function bukaMore() {
+  const n = antrean().length;
+  $("#antreanInfo").textContent = n ? `${n} menunggu, ketuk untuk kirim` : "Kosong";
+  $("#moreDialog").showModal();
+}
+$("#moreBtn").addEventListener("click", bukaMore);
+$("#akunBtn").addEventListener("click", bukaMore);
+$("#moreDialog").addEventListener("click", e => { if (e.target === e.currentTarget) e.currentTarget.close(); }); // ketuk di luar
+$("#morePin").addEventListener("click", () => { $("#moreDialog").close(); $("#pinBtn").click(); });
+$("#moreKeluar").addEventListener("click", () => { $("#moreDialog").close(); keluar(); });
+$("#moreAntrean").addEventListener("click", async () => {
+  $("#moreDialog").close();
+  if (!antrean().length) return;
+  await kirimAntrean();
+  toast(antrean().length ? "Belum terkirim, cek koneksi." : "Antrean terkirim.");
+});
+function pakaiTema(tema) {
+  document.documentElement.dataset.theme = tema;
+  document.querySelector("meta[name=theme-color]").content = tema === "dark" ? "#1B1B1F" : "#FFFFFF";
+  document.querySelectorAll(".temaBtn span").forEach(s => s.textContent = tema === "dark" ? "Gelap" : "Terang");
+}
+document.querySelectorAll(".temaBtn").forEach(b => b.addEventListener("click", () => {
+  const tema = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  try { localStorage.setItem("prostok_tema", tema); } catch {}
+  pakaiTema(tema);
+}));
+pakaiTema(document.documentElement.dataset.theme || "light");
 $("#scrim").addEventListener("click", () => menu(false));
 document.addEventListener("keydown", e => { if (e.key === "Escape") menu(false); });
 $("#collapseBtn").addEventListener("click", () => {
@@ -271,7 +299,7 @@ $("#orderForm").addEventListener("submit", async e => {
       stopEdit();
     } else r = await prosesOrder(crypto.randomUUID(), payload);
     tampilHasil(r); muat("order"); muat("stok");
-    pilihView("order", "data"); scrollTo(0, 0);
+    pilihView("order", "data"); keAtas();
   } catch (err) { $("#orderError").textContent = err.message; }
   btn.disabled = false;
 });
@@ -295,7 +323,7 @@ function mulaiEdit(o) {
   }
   $("#editBar").hidden = false; $("#editJudul").textContent = `Edit order #${o.id_order}`;
   $(".submitbar button").textContent = "Simpan perubahan";
-  pilihView("order", "form"); preview(); scrollTo(0, 0);
+  pilihView("order", "form"); preview(); keAtas();
 }
 function stopEdit() {
   diedit = null;
@@ -370,7 +398,7 @@ async function muatBeranda() {
   const semua = (m.items || []).filter(i => typeof i !== "string");
   const jml = st => semua.filter(i => i.status === st).length;
   const pending = o.orders.filter(x => x.status === "pending").length;
-  const sehat = [["Habis", jml("HABIS"), "var(--bad)"], ["Menipis", jml("MENIPIS"), "#f59e0b"], ["Aman", jml("AMAN"), "var(--brand)"]];
+  const sehat = [["Habis", jml("HABIS"), "var(--bad)"], ["Menipis", jml("MENIPIS"), "#f59e0b"], ["Aman", jml("AMAN"), "var(--ok)"]];
   $("#angka").innerHTML = `<button type="button" class="kpi-main ${pending ? "ada" : ""}" id="kePending"><b>${pending}</b><span>Order pending</span></button>
     <div class="health"><div class="bar" aria-hidden="true">${sehat.map(x => x[1] ? `<i style="flex:${x[1]};background:${x[2]}"></i>` : "").join("")}</div>
     <ul>${sehat.map(x => `<li style="--c:${x[2]}"><b>${x[1]}</b>${x[0]}</li>`).join("")}</ul></div>`;
@@ -519,7 +547,8 @@ $("#mutasiForm").addEventListener("submit", async e => {
 async function tampilApp() {
   $("#login").hidden = true; $("#app").hidden = false;
   $("#whoNama").textContent = session.nama; $("#whoRole").textContent = session.role;
-  $("#avatar").textContent = $("#menuBtn").textContent = session.nama[0];
+  $("#avatar").textContent = $("#akunBtn").textContent = $("#moreAvatar").textContent = session.nama[0];
+  $("#moreNama").textContent = session.nama; $("#moreRole").textContent = session.role;
   $("#tanggalHari").textContent = new Date().toLocaleDateString("id-ID", {weekday:"long", day:"numeric", month:"long"});
   bannerAntrean();
   const m = await rpc("get_master", {p_token:token()}).catch(() => ({items:[]}));
@@ -566,7 +595,7 @@ async function bukaOpname(id){
     progres(); $("#opnameDetail").oninput=progres;
     $("#cariOpname").oninput=e=>document.querySelectorAll("#opnameDetail [data-nama]").forEach(x=>x.hidden=!x.dataset.nama.includes(e.target.value.toLowerCase()));
   }
-  scrollTo(0,0);
+  keAtas();
   document.querySelectorAll("[data-opname-item]").forEach(inp=>inp.onchange=async()=>{
     const s=await rpc("opname_save",{p_token:token(),p_session:id,p_item:inp.dataset.opnameItem,p_counted:+inp.value});
     $("#opnameError").textContent=s.ok?"":(s.error||"Gagal menyimpan");

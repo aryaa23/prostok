@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0B1220">
+<meta name="theme-color" content="#FFFFFF">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("prostok_tema")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light")}catch(e){}</script>
 <title>prostok</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"><link rel="stylesheet" href="styles.css?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"><link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <div id="banner" class="banner" hidden></div>
@@ -40,6 +41,7 @@
     </nav>
     <div class="profile">
       <div class="me"><span id="avatar" class="avatar"></span><div><strong id="whoNama"></strong><span id="whoRole"></span></div></div>
+      <button type="button" class="temaBtn">Mode <span></span></button>
       <button id="pinBtn" type="button">Ganti PIN</button>
       <button id="logoutBtn" type="button">Keluar</button>
     </div>
@@ -47,9 +49,9 @@
   <div id="scrim" hidden></div>
 
   <header class="topbar">
-    <img src="icon.svg" alt="" width="28" height="28">
+    <button id="menuBtn" type="button" aria-label="Buka menu" aria-controls="sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
     <strong id="judulHalaman">Overview</strong>
-    <button id="menuBtn" type="button" class="avatar" aria-label="Buka menu akun" aria-controls="sidebar"></button>
+    <button id="akunBtn" type="button" class="avatar" aria-label="Akun dan pengaturan"></button>
   </header>
 
   <main>
@@ -189,9 +191,17 @@
     </section>
   </main>
 
-  <div id="tabbar"><button type="button" data-tab="beranda" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z"/></svg><span>Overview</span></button><button type="button" data-tab="stok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg><span>Stok</span></button><button type="button" data-tab="order" class="fab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Order</span></button><button type="button" data-tab="mutasi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span>Mutasi</span></button><button type="button" id="moreBtn" aria-controls="sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span>Lainnya</span></button></div>
+  <div id="tabbar"><button type="button" data-tab="beranda" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z"/></svg><span>Overview</span></button><button type="button" data-tab="stok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg><span>Stok</span></button><button type="button" data-tab="order" class="fab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Order</span></button><button type="button" data-tab="mutasi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span>Mutasi</span></button><button type="button" id="moreBtn" aria-controls="moreDialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.2"/></svg><span>More</span></button></div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
+
+<dialog id="moreDialog" class="sheetmenu" aria-label="Akun dan pengaturan">
+  <div class="me"><span id="moreAvatar" class="avatar"></span><div><strong id="moreNama"></strong><span id="moreRole"></span></div></div>
+  <button type="button" class="temaBtn">Mode tampilan <span></span></button>
+  <button type="button" id="morePin">Ganti PIN</button>
+  <button type="button" id="moreAntrean">Antrean offline <span id="antreanInfo"></span></button>
+  <button type="button" id="moreKeluar" class="keluar">Keluar</button>
+</dialog>
 
 <dialog id="batalDialog">
   <form id="batalForm">
@@ -220,6 +230,6 @@
 </dialog>
 
 <script src="config.js"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
