@@ -8,7 +8,7 @@
 <title>prostok</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"><link rel="stylesheet" href="styles.css?v=6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"><link rel="stylesheet" href="styles.css?v=7">
 </head>
 <body>
 <div id="banner" class="banner" hidden></div>
@@ -143,7 +143,15 @@
       <div class="pagehead"><div><h1>Mutasi</h1><p>Barang masuk, keluar, dan kirim ke workshop</p></div><div class="actions"><div class="viewswitch" role="group" aria-label="Tampilan mutasi"><button type="button" data-view="data" class="on">Riwayat</button><button type="button" data-view="form">Catat mutasi</button></div></div></div>
       <div class="pane-form">
       <form id="mutasiForm">
-        <label>Jenis
+        <fieldset><legend>Jenis mutasi</legend><div class="arah" id="mArah">
+<button type="button" data-jenis="masuk" class="on">Masuk gudang</button>
+<button type="button" data-jenis="keluar">Keluar gudang</button>
+<button type="button" data-jenis="kirim" data-ws="workshop_andri">Kirim ke Andri</button>
+<button type="button" data-jenis="kirim" data-ws="workshop_riski">Kirim ke Riski</button>
+<button type="button" data-jenis="masuk_workshop">Masuk workshop</button>
+<button type="button" data-jenis="keluar_workshop">Keluar workshop</button>
+</div></fieldset>
+        <label hidden>Jenis
           <select id="mJenis" required>
             <option value="masuk">Masuk gudang</option>
             <option value="keluar">Keluar gudang</option>
@@ -230,6 +238,6 @@
 </dialog>
 
 <script src="config.js"></script>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

@@ -618,3 +618,10 @@ document.querySelectorAll("[data-opname-lokasi]").forEach(b=>b.onclick=async()=>
   if(!r.ok){$("#opnameError").textContent=r.error||"Gagal memulai opname";return}
   await muatOpname(); bukaOpname(r.session_id);
 });
+
+document.querySelectorAll("#mArah button").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll("#mArah button").forEach(x=>x.classList.toggle("on",x===b));
+ const j=document.querySelector("#mJenis");j.value=b.dataset.jenis;
+ if(b.dataset.ws)document.querySelector("#mWorkshop").value=b.dataset.ws;
+ j.dispatchEvent(new Event("change"));
+}));

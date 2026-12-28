@@ -291,3 +291,8 @@ dialog{border-radius:20px}
 .kpi-main b{font-size:34px}
 button:active{transform:scale(.98)}
 @media(min-width:1024px){.dash{display:grid}}
+
+/* ===== v7 Mutasi tombol arah ===== */
+.arah{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.arah button{min-height:56px;font-weight:700;background:var(--surface)}
+.arah button.on{background:var(--text);color:var(--surface);border-color:var(--text)}
