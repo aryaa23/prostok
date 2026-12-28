@@ -281,3 +281,13 @@ input,select{border-radius:12px;min-height:50px;padding:11px 14px}
 dialog{border-radius:20px}
 .start button{min-height:52px;font-weight:700}
 @media(max-width:1023px){.actions .secondary{display:none}.pagehead .actions .primary{min-height:48px;padding-inline:18px}}
+
+/* ===== v6 Beranda hero: kapasitas rakit fokus utama ===== */
+.dash{display:flex;flex-direction:column}
+.dash .block:nth-child(1){order:1}.dash .block:nth-child(2){order:2}.dash .block:nth-child(3){order:3}
+.dash .block:nth-child(1) .sheet{padding:6px 4px}
+.dash .block:nth-child(1) .blockhead h2{font-size:18px}
+.cap .n{font-size:28px;font-weight:800}
+.kpi-main b{font-size:34px}
+button:active{transform:scale(.98)}
+@media(min-width:1024px){.dash{display:grid}}
