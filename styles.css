@@ -301,3 +301,7 @@ button:active{transform:scale(.98)}
 .avatar{background:var(--line);color:var(--text)}
 #tabbar button.on{color:var(--text)}
 .preview{position:sticky;bottom:76px;box-shadow:0 8px 24px rgba(15,23,42,.10);background:var(--surface);border:1px solid var(--border)}
+
+/* ===== v9 total lokasi, kontras gelap ===== */
+#lokasiSeg button b{font-weight:800;margin-left:4px}
+:root[data-theme=dark]{--muted:#c4c4cc;--border:#3a3a42}

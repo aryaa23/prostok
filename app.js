@@ -500,6 +500,7 @@ function renderStok() {
   const rows = stokRows.filter(s => s.lokasi === lokasiAktif && s.item.toLowerCase().includes(cari) &&
     (!f || (f === "ada" ? s.stok > 0 : s.stok === 0)));
   $("#stokTotal").textContent = `${LOK[lokasiAktif]}: ${rows.reduce((a,s)=>a+s.stok,0)} unit dari ${rows.length} barang`;
+  document.querySelectorAll("#lokasiSeg button").forEach(b=>{const t=stokRows.filter(s=>s.lokasi===b.dataset.lok).reduce((x,s)=>x+s.stok,0);b.innerHTML=LOK[b.dataset.lok]+" <b>"+t+"</b>";});
   $("#stok").innerHTML = rows.length ? '<div class="tr th"><span class="grow">Barang</span><span>Status</span><span class="num">Stok</span></div>' +
     rows.map(s => `<div class="tr"><span class="grow">${esc(s.item)}</span>
       ${s.stok === 0 ? '<span class="badge habis">Kosong</span>' : statusItem[s.item] === "MENIPIS" ? '<span class="badge tipis">Menipis</span>' : ""}
