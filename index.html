@@ -8,7 +8,7 @@
 <title>prostok</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"><link rel="stylesheet" href="styles.css?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"><link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
 <div id="banner" class="banner" hidden></div>
@@ -35,7 +35,7 @@
   <aside id="sidebar" aria-label="Menu utama">
     <div class="logo"><img src="icon.svg" alt="" width="30" height="30"><strong>prostok</strong><button id="collapseBtn" type="button" aria-label="Ciutkan menu">«</button></div>
     <nav>
-      <p>Ringkasan</p><button type="button" data-tab="beranda" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z"/></svg><span>Overview</span></button>
+      <p>Ringkasan</p><button type="button" data-tab="beranda" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z"/></svg><span>Beranda</span></button>
       <p>Operasional</p><button type="button" data-tab="order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM9 5H6v15h12V5h-3M9 12h6M9 16h4"/></svg><span>Order</span></button><button type="button" data-tab="stok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg><span>Stok</span></button><button type="button" data-tab="mutasi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span>Mutasi</span></button>
       <p>Kontrol</p><button type="button" data-tab="opname"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 12h7M4 18h6M13 17l2.5 2.5L20 14"/></svg><span>Opname</span></button><button type="button" data-tab="kurang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg><span>Kekurangan</span></button>
     </nav>
@@ -50,13 +50,13 @@
 
   <header class="topbar">
     <button id="menuBtn" type="button" aria-label="Buka menu" aria-controls="sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
-    <strong id="judulHalaman">Overview</strong>
+    <strong id="judulHalaman">Beranda</strong>
     <button id="akunBtn" type="button" class="avatar" aria-label="Akun dan pengaturan"></button>
   </header>
 
   <main>
     <section id="tab-beranda" class="tab">
-      <div class="pagehead"><div><h1>Overview</h1><p>Ringkasan operasional · <time id="tanggalHari"></time></p></div><div class="actions"><button type="button" class="secondary" data-go="mutasi">Catat mutasi</button><button type="button" class="primary" data-go="order">Buat order</button></div></div>
+      <div class="pagehead"><div><h1>Beranda</h1><p>Ringkasan operasional · <time id="tanggalHari"></time></p></div><div class="actions"><button type="button" class="secondary" data-go="mutasi">Catat mutasi</button><button type="button" class="primary" data-go="order">Buat order</button></div></div>
       <div id="angka" class="kpi" aria-live="polite"></div>
       <div class="dash">
         <section class="block">
@@ -191,7 +191,7 @@
     </section>
   </main>
 
-  <div id="tabbar"><button type="button" data-tab="beranda" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z"/></svg><span>Overview</span></button><button type="button" data-tab="stok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg><span>Stok</span></button><button type="button" data-tab="order" class="fab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Order</span></button><button type="button" data-tab="mutasi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span>Mutasi</span></button><button type="button" id="moreBtn" aria-controls="moreDialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.2"/></svg><span>More</span></button></div>
+  <div id="tabbar"><button type="button" data-tab="beranda" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v4h-7zM13 11h7v9h-7zM4 14h7v6H4z"/></svg><span>Beranda</span></button><button type="button" data-tab="stok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4zM4 8l8 4 8-4M12 12v8"/></svg><span>Stok</span></button><button type="button" data-tab="order" class="fab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Order</span></button><button type="button" data-tab="mutasi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg><span>Mutasi</span></button><button type="button" id="moreBtn" aria-controls="moreDialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.2"/></svg><span>Lainnya</span></button></div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -230,6 +230,6 @@
 </dialog>
 
 <script src="config.js"></script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

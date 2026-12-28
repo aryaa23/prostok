@@ -251,3 +251,33 @@ dialog h2{font-size:17px;margin-bottom:14px}
   aside .profile{display:none}
   .submitbar{bottom:-37px;padding-bottom:28px} /* 36px = padding bawah main */
 }
+
+/* ===== SaaS mobile v5: kartu lembut, hierarki jelas, sentuh nyaman ===== */
+:root{--r:16px;--bg:#f4f6f8}
+body{font-size:15px}
+main{padding:18px 16px 40px}
+.pagehead{margin-bottom:16px}.pagehead h1{font-size:26px;font-weight:800}.pagehead p{font-size:13.5px;margin-top:2px}
+.sheet{border:0;border-radius:18px;box-shadow:0 1px 3px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.04)}
+.tr{padding:14px 16px;min-height:60px}
+.kpi{border:0;border-radius:20px;box-shadow:0 1px 3px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.04);margin-bottom:20px}
+.kpi-main b{font-size:46px;font-weight:800}
+.blockhead h2{font-size:16px;font-weight:750}
+button{border-radius:12px;min-height:44px}
+input,select{border-radius:12px;min-height:50px;padding:11px 14px}
+.primary{box-shadow:0 6px 16px rgba(185,28,28,.22)}
+.segmented,.viewswitch{border-radius:14px;padding:4px}
+.segmented button,.viewswitch button{border-radius:10px;min-height:42px;font-weight:600}
+.chips button{border-radius:999px;min-height:42px;padding-inline:16px}
+.toolbar input{min-height:48px;border-radius:14px}
+.seg label,.tiles label{border-radius:16px}
+.seg label{min-height:56px;font-weight:700}
+.tiles label{padding:14px}
+.stepper button{width:48px;min-height:48px;border-radius:12px}
+.preview,.result,.editbar{border-radius:16px;padding:14px 16px}
+.badge{border-radius:999px;padding:3px 10px}
+#tabbar{border-radius:22px 22px 0 0;padding-top:6px}
+#tabbar button{min-height:60px;font-size:11.5px}
+.topbar{height:60px}
+dialog{border-radius:20px}
+.start button{min-height:52px;font-weight:700}
+@media(max-width:1023px){.actions .secondary{display:none}.pagehead .actions .primary{min-height:48px;padding-inline:18px}}
